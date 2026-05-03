@@ -49,6 +49,12 @@ public class ReservationDAO {
                 }, id);
     }
 
+    public boolean existsByTimeId(Long timeId) {
+        String sql = "select count(*) from reservation where time_id = ?";
+        Integer count = jdbcTemplate.queryForObject(sql, Integer.class, timeId);
+        return count != null && count > 0;
+    }
+
     public Long save(Reservation reservation) {
         String sql = "INSERT INTO reservation (name,date,time_id) VALUES(?,?,?)";
         KeyHolder keyHolder = new GeneratedKeyHolder();
