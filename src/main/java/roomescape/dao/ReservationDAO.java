@@ -4,7 +4,6 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
-import roomescape.dto.ReservationRequest;
 import roomescape.domain.Reservation;
 import roomescape.domain.ReservationTime;
 
@@ -48,14 +47,15 @@ public class ReservationDAO {
                 }, id);
     }
 
-    public Long insertWithKeyHolder(ReservationRequest reservationRequest) {
+    public Long save(Reservation reservation) {
         String sql = "INSERT INTO reservation (name,date,time_id) VALUES(?,?,?)";
         KeyHolder keyHolder = new GeneratedKeyHolder();
+
         jdbcTemplate.update(connection -> {
             PreparedStatement ps = connection.prepareStatement(sql, new String[]{"id"});
-            ps.setString(1, reservationRequest.name());
-            ps.setString(2, reservationRequest.date());
-            ps.setLong(3, reservationRequest.timeId());
+            ps.setString(1, reservation.getName());
+            ps.setString(2, reservation.getDate());
+            ps.setLong(3, reservation.getTimeId());
             return ps;
         }, keyHolder);
 

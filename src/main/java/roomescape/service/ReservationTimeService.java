@@ -15,7 +15,7 @@ public class ReservationTimeService {
     }
 
     public ReservationTime create(ReservationTime reservationTime) {
-        Long id = reservationTimeDAO.insertWithKeyHolder(reservationTime);
+        Long id = reservationTimeDAO.save(reservationTime);
         return reservationTimeDAO.findReservationTimeById(id);
     }
 
