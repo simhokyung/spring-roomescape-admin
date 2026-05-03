@@ -7,6 +7,7 @@ import org.springframework.stereotype.Repository;
 import roomescape.domain.ReservationTime;
 
 import java.sql.PreparedStatement;
+import java.time.LocalTime;
 import java.util.List;
 
 @Repository
@@ -23,7 +24,7 @@ public class ReservationTimeDAO {
 
         jdbcTemplate.update(connection -> {
             PreparedStatement ps = connection.prepareStatement(sql, new String[]{"id"});
-            ps.setString(1, reservationTime.getStartAt());
+            ps.setString(1, reservationTime.getStartAt().toString());
             return ps;
         }, keyHolder);
 
@@ -37,7 +38,7 @@ public class ReservationTimeDAO {
                 (rs, rowNum) -> {
                     return new ReservationTime(
                             rs.getLong("id"),
-                            rs.getString("start_at"));
+                            LocalTime.parse(rs.getString("start_at")));
                 }, id);
     }
 
@@ -47,7 +48,7 @@ public class ReservationTimeDAO {
                 (rs, rowNum) -> {
                     return new ReservationTime(
                             rs.getLong("id"),
-                            rs.getString("start_at"));
+                            LocalTime.parse(rs.getString("start_at")));
                 });
     }
 

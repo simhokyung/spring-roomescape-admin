@@ -8,6 +8,8 @@ import roomescape.domain.Reservation;
 import roomescape.domain.ReservationTime;
 
 import java.sql.PreparedStatement;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
 
 @Repository
@@ -26,8 +28,8 @@ public class ReservationDAO {
                     return new Reservation(
                             rs.getLong("reservation_id"),
                             rs.getString("name"),
-                            rs.getString("date"),
-                            new ReservationTime(rs.getLong("time_id"), rs.getString("start_at"))
+                            LocalDate.parse(rs.getString("date")),
+                            new ReservationTime(rs.getLong("time_id"), LocalTime.parse(rs.getString("start_at")))
                     );
                 });
     }
@@ -41,8 +43,8 @@ public class ReservationDAO {
                     return new Reservation(
                             rs.getLong("reservation_id"),
                             rs.getString("name"),
-                            rs.getString("date"),
-                            new ReservationTime(rs.getLong("time_id"), rs.getString("start_at"))
+                            LocalDate.parse(rs.getString("date")),
+                            new ReservationTime(rs.getLong("time_id"), LocalTime.parse(rs.getString("start_at")))
                     );
                 }, id);
     }
@@ -54,7 +56,7 @@ public class ReservationDAO {
         jdbcTemplate.update(connection -> {
             PreparedStatement ps = connection.prepareStatement(sql, new String[]{"id"});
             ps.setString(1, reservation.getName());
-            ps.setString(2, reservation.getDate());
+            ps.setString(2, reservation.getDate().toString());
             ps.setLong(3, reservation.getTimeId());
             return ps;
         }, keyHolder);

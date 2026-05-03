@@ -6,6 +6,7 @@ import roomescape.dao.ReservationTimeDAO;
 import roomescape.domain.Reservation;
 import roomescape.domain.ReservationTime;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -22,7 +23,7 @@ public class ReservationService {
         return reservationDAO.findAllReservations();
     }
 
-    public Reservation create(String name, String date, Long timeId) {
+    public Reservation create(String name, LocalDate date, Long timeId) {
         ReservationTime reservationTime = reservationTimeDAO.findReservationTimeById(timeId);
         Reservation reservation = new Reservation(name, date, reservationTime);
 
