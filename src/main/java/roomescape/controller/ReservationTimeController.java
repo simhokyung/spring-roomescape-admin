@@ -19,7 +19,7 @@ public class ReservationTimeController {
 
     @PostMapping
     public ReservationTimeResponse create(@RequestBody ReservationTimeRequest request) {
-        ReservationTime reservationTime= request.toEntity();
+        ReservationTime reservationTime = request.toEntity();
         return ReservationTimeResponse.from(reservationTimeService.create(reservationTime));
     }
 
